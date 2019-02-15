@@ -85,12 +85,11 @@ app.js의 번들파일에서 언어셋 분리로 줄인 파일크기는 근소�
 ![i18n언어셋 json 생성기](images/i18n-code-splitting/i18n-write-json.png)
 > scripts/writeI18nJsonFile.js
 
-우선 json파일이 저장될 폴더는 dist/assets/i18n이다. `createDirectory` 에서 폴더가 있는지 체크하여 없으면 폴더를 생성한다.
+우선 json파일이 저장될 폴더는 `dist/assets/i18n`이다. `createDirectory` 에서 폴더가 있는지 체크하여 없으면 폴더를 생성한다.
 
 서비스별로 i18n json 파일이 code, common, components로 세세하게 분리되어 있고 `index_${service}.js`에서 통합하여 export하고 있다.
 
 언어별 배열(LANGS, 추 후 언어셋 추가)을 돌아 `index_${service}.js`파일을 불러오는 비동기 배열로 변경하여
-
 Promise.all에 넣어주어서 병렬로 데이터를 로드해온다.
 
 로드가 된 후에 then로직에 writeJson에서 가져온 객체를 json으로 변경하여 생성한다.
@@ -112,3 +111,6 @@ Promise.all에 넣어주어서 병렬로 데이터를 로드해온다.
 다만, 언어셋 청크파일이 이상하게 중복되어 나뉘는 것처럼 느껴지는 부분이 있는데 이는 확인이 어려워 해결하지 못했다.(실행에 문제는 없음)
 
 추 후 원인파악을 계속 해나가야 하겠다. (원인을 아시는 분께서는 제보 부탁드립니다 TT)
+
+## 참고
+[Lazy loading translations](https://kazupon.github.io/vue-i18n/guide/lazy-loading.html)
