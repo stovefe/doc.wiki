@@ -18,7 +18,7 @@
 - [한글](#1.한글)
 ---
 
-## CodeSplitting적용
+## [Code Splitting 적용](CodeSplitting적용)
 
 ![i18n-before-split](images/i18n-before-split.png)
 
