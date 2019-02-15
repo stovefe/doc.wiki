@@ -92,3 +92,21 @@ app.js의 번들파일에서 언어셋 분리로 줄인 파일크기는 근소�
 Promise.all에 넣어주어서 병렬로 데이터를 로드해온다.
 
 로드가 된 후에 then로직에 writeJson에서 가져온 객체를 json으로 변경하여 생성한다.
+
+![npm script](images/i18n-code-splitting/i18n-write-script.png)
+> npm script `writeI18n`
+
+빌드 후에 writeI18n 실행 로직을 추가로 해준다.
+
+![json생성 완료 메시지](images/i18n-code-splitting/i18n-write-result.png)
+> json생성 완료 메시지
+
+> 빌드 리포팅을위해 `npm run build --report`로 실행할 시에는 리포트페이지 로드를 위해 로컬 서버를 띄우기 때문에 build후 `npm run writeI18n`이 실행되지 않는다.
+`npm run build`로 실행할 경우에만 생성됨.
+
+## Result
+이렇게 해서 i18n 언어셋 코드 스플리팅과 json 동적 생성 배포를 완료하였다.
+
+다만, 언어셋 청크파일이 이상하게 중복되어 나뉘는 것처럼 느껴지는 부분이 있는데 이는 확인이 어려워 해결하지 못했다.(실행에 문제는 없음)
+
+추 후 원인파악을 계속 해나가야 하겠다. (원인을 아시는 분께서는 제보 부탁드립니다 TT)
