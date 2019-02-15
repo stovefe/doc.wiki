@@ -1,5 +1,3 @@
-# I18n Code Splitting 적용하기
-
 ![vue-i18n](https://kazupon.github.io/vue-i18n/vue-i18n-logo.png)
 
 몇가지 문제들로 인해서 현재 적용되있는 i18n 방식을 바꿀 필요가 있었다.
@@ -12,5 +10,25 @@
 - 번들링되는 app.js 소스에서 언어셋을 분리하여 언어셋 추가시의 리스크 제거
 - 소스 배포 시에 동적으로 통합된 언어셋 객체에서 json으로 변환한 파일을 동시 배포
 
-# 1. Code Splitting 적용
+******이 문제를 해결하기 위해 순서대로 적용한 내용들을 공유해본다.******
+
+=컴포지트 패턴&CBD=
+==컴포지트 패턴==
+:컴포지트 패턴은 기본객체와 구성객체들의 관계를 트리 모양의 상속 관계로 구성하여, 사용자는 두 종류의 객체를 마치 한 종류의 객체를 다루듯 동일한 인터페이스로 사용할 수 있도록 하는 설계 기법이다.
+:컴포지트 패턴은 커맨드(Command) 패턴이나 방문자(Visitor) 패턴, 데코레이터(Decorator) 패턴 등에 응용될 수 있다.
+
+
+### Table of Contents
+- [1. Code Splitting 적용](#1. Code Splitting 적용)
+- [2. 언어셋 json 동적 생성 및 배포](#2. 언어셋 json 동적 생성 및 배포)
+
+---
+
+#0# 1. Code Splitting 적용
+
 ![i18n-before-split](images/i18n-before-split.png)
+
+보이는 것처럼 app.js 에 언어셋이 모두 포함되어 있는 것을 볼 수 있다
+> app.js 용량: 2.35mb
+
+## 2. 언어셋 json 동적 생성 및 배포
