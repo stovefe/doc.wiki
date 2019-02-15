@@ -13,4 +13,4 @@
 - 소스 배포 시에 동적으로 통합된 언어셋 객체에서 json으로 변환한 파일을 동시 배포
 
 # 1. Code Splitting 적용
-![i18n-before-split](images/i18n-before-split)
+![i18n-before-split](images/i18n-before-split.png)
