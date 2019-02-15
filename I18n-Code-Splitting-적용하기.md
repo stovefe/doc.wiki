@@ -52,10 +52,12 @@ silentFallbackWarn: true를 추가해주었다.
 
 그리고 추가적으로 현재 쿠키에 설정되어있는 언어셋을 로드하기 위해 loadLanguagAsync함수를 호출한다.
 
+```
 loadLanguagAsync함수에서는 로드 해 온 후
 - i18n.locale = cookieLocale로 현재 언어 설정 
 - axios.default.header.common['Accept-Language']설정 (html lang속성변경은 따로 해주지 않았다. 현재 GNB로직에 추가되있음)
 - i18n.setLocalMessage 메서드를 호출하여 messages에 현재 언어셋 추가
+```
 
 작업들을 진행하고 이미 로드가 된 언어셋일 경우에는 추가 로드를 하지 않는다.
 
