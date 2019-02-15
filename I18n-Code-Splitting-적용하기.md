@@ -13,11 +13,11 @@
 ******이 문제를 해결하기 위해 순서대로 적용한 내용들을 공유해본다.******
 
 ### Table of Contents
-- [[1. Code Splitting 적용][# 1. Code Splitting 적용]]
+- [[1. Code Splitting 적용][#1. Code Splitting 적용]]
 
 ---
 
-#0# 1. Code Splitting 적용
+## 1. Code Splitting 적용
 
 ![i18n-before-split](images/i18n-before-split.png)
 
