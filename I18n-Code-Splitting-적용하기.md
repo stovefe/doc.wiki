@@ -12,6 +12,5 @@
 - 번들링되는 app.js 소스에서 언어셋을 분리하여 언어셋 추가시의 리스크 제거
 - 소스 배포 시에 동적으로 통합된 언어셋 객체에서 json으로 변환한 파일을 동시 배포
 
-
-
- 
+# 1. Code Splitting 적용
+![i18n-before-split](images/i18n-before-split)
