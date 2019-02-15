@@ -20,10 +20,57 @@
 
 ## Code Splitting 적용
 
-![i18n-before-split](images/i18n-before-split.png)
+### As-is
+![splitting 전 app.js 번들 내용](images/i18n-before-split.png)
+> 빌드 후 app.js 번들 내용(app.js 용량: 2.35mb)
 
-보이는 것처럼 app.js 에 언어셋이 모두 포함되어 있는 것을 볼 수 있다
-> app.js 용량: 2.35mb
+![i18n-before-split](images/i18n-before-split-code.png)
+> static/i18n/index_page.js
+
+보이는 것처럼 app.js 에 언어셋이 모두 포함되어 있는 것을 볼 수 잇다
+
+VueI18n 인스턴스 생성시에 messages값에 모든 언어셋을 가져와 할당해주고 있기 때문이다
+
+이부분의 수정이 필요하다. 초기 로드시 필요한 디폴트 언어셋을 지정한 후
+
+현재 쿠키에 저장된 언어를 파악하여 비동기로 추가 로드하는 방식으로 진행하였다.
+
+### To-do
+![static/i18n/index_page.js](images/i18n-after-split-code.png)
+> static/i18n/index_page.js
+
+![i18n-after-split-code2](images/i18n-after-split-code2.png)
+> static/i18n/index_page.js
+
+index_page.js 파일에서 디폴트 언어셋을 en으로 지정하였고
+
+fallbcakLocale옵션(디폴트지정)과
+
+비동기로 현재 언어를 로드해오기 전, 디폴트 언어셋에 지정되지 않은 키값이 있을경우 뜨게되는 warnning을 무시하기 위한
+
+silentFallbackWarn: true를 추가해주었다.
+
+그리고 추가적으로 현재 쿠키에 설정되어있는 언어셋을 로드하기 위해 loadLanguagAsync함수를 호출한다.
+
+로드 해 온 후
+- i18n.locale = cookieLocale로 현재 언어 설정 
+- axios.default.header.common['Accept-Language']설정 (html lang속성변경은 따로 해주지 않았다. 현재 GNB로직에 추가되있음)
+- i18n.setLocalMessage 메서드를 호출하여 messages에 현재 언어셋 추가
+
+작업들을 진행하고 이미 로드가 된 언어셋일 경우에는 추가 로드를 하지 않는다.
+
+> 사실 GNB에서 언어셋 변경시에 쿠키정보를 변경하고 페이지 전체를 리로드하기 때문에 
+messages에 2개를 초과하여 언어셋이 들어갈 일이 없지만, 추 후 url의 언어를 변경해주고
+페이지를 리로드 하지 않고 동적으로 vue-router 렌더링을 하도록 변경된다고 하더라도 
+route 변경시에 loadLanuageAsync 함수를 호출하도록 하여 쉽게 대응할 수 있다.
+
+![splitting 후 app.js 번들 내용](images/i18n-after-split.png)
+> 빌드 후 app.js 번들 내용(app.js 용량: 2.11mb)
+
+![splitting 후 분리된 언어셋 청크파일들](images/i18n-after-split2.png)
+> 빌드 후 분리된 언어셋 청크파일들
+
+app.js 번들 파일에 en을 제외한 나머지 언어셋이 분리된것을 확인할 수 있다.
 
 ## 언어셋 json 동적 생성 및 배포
 
