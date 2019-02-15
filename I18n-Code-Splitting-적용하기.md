@@ -15,7 +15,7 @@
 ### Table of Contents
 - [ㅁㄴㅇㄹㅁㄴㅇㄹ](##1. Code Splitting 적용)
 - [Test](#test)
-- [한글](#한글)
+- [한글](#1. 한글)
 ---
 
 ## 1. Code Splitting 적용
@@ -31,5 +31,5 @@
 
 test
 
-## 한글
+## 1. 한글
 한글
