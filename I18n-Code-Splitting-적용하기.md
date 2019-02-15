@@ -40,7 +40,7 @@ VueI18n 인스턴스 생성시에 messages값에 모든 언어셋을 가져와 �
 > static/i18n/index_page.js
 
 ![i18n-after-split-code2](images/i18n-code-splitting/i18n-after-split-code2.png)
-> static/i18n/index_page.js
+> static/i18n/i18nLoader.js
 
 index_page.js 파일에서 디폴트 언어셋을 en으로 지정하였고
 
