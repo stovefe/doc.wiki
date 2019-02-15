@@ -1,5 +1,8 @@
 # Welcome to the doc wiki!
 
-## 사용법 참고
+## 사용법
+- page 생성 수정방법은 현재 페이지 뿐만 아니라 프로젝트를 로컬에서 받아서 md작성 후 git push로 적용할 수도 있습니다.
+
+## 참고
 - [Git Tutorial - 24 - GitHub Wiki](https://www.youtube.com/watch?v=4B0XNThjO0E)
 - [Learning GitHub - Making Wikis](https://www.youtube.com/watch?v=bnMl0d-RcPQ)
