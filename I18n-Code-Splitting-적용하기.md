@@ -14,8 +14,8 @@
 
 ### 목차
 - [Code Splitting 적용](#code-splitting-적용)
-- [Test](#test)
-- [한글](#1.한글)
+- [언어셋 json 동적 생성 및 배포](#언어셋-json-동적-생성-및-배포)
+
 ---
 
 ## Code Splitting 적용
@@ -25,7 +25,7 @@
 보이는 것처럼 app.js 에 언어셋이 모두 포함되어 있는 것을 볼 수 있다
 > app.js 용량: 2.35mb
 
-## 2. 언어셋 json 동적 생성 및 배포
+## 언어셋 json 동적 생성 및 배포
 
 # test
 
