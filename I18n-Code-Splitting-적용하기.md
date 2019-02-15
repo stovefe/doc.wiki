@@ -114,7 +114,7 @@ Promise.all에 넣어주어서 병렬로 데이터를 로드해온다.
 
 추 후 원인파악을 계속 해나가야 하겠다. (원인을 아시는 분께서는 제보 부탁드립니다 TT)
 
-코드스플릿팅 적용은 index_page(카페), index_square(광장) 쪽만 적용하였습니다.
+코드스플릿팅은 index_page(카페), index_square(광장) 쪽만 적용하였습니다.
 
 ## 참고
 [Lazy loading translations](https://kazupon.github.io/vue-i18n/guide/lazy-loading.html)
