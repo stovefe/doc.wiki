@@ -21,10 +21,10 @@
 ## Code Splitting 적용
 
 ### As-is
-![splitting 전 app.js 번들 내용](images/i18n-before-split.png)
+![splitting 전 app.js 번들 내용](images/i18n-code-splitting/i18n-before-split.png)
 > 빌드 후 app.js 번들 내용(app.js 용량: 2.35mb)
 
-![i18n-before-split](images/i18n-before-split-code.png)
+![i18n-before-split](images/i18n-code-splitting/i18n-before-split-code.png)
 > static/i18n/index_page.js
 
 보이는 것처럼 app.js 에 언어셋이 모두 포함되어 있는 것을 볼 수 잇다
@@ -36,10 +36,10 @@ VueI18n 인스턴스 생성시에 messages값에 모든 언어셋을 가져와 �
 현재 쿠키에 저장된 언어를 파악하여 비동기로 추가 로드하는 방식으로 진행하였다.
 
 ### To-do
-![static/i18n/index_page.js](images/i18n-after-split-code.png)
+![static/i18n/index_page.js](images/i18n-code-splitting/i18n-after-split-code.png)
 > static/i18n/index_page.js
 
-![i18n-after-split-code2](images/i18n-after-split-code2.png)
+![i18n-after-split-code2](images/i18n-code-splitting/i18n-after-split-code2.png)
 > static/i18n/index_page.js
 
 index_page.js 파일에서 디폴트 언어셋을 en으로 지정하였고
@@ -64,19 +64,31 @@ messages에 2개를 초과하여 언어셋이 들어갈 일이 없지만, 추 �
 페이지를 리로드 하지 않고 동적으로 vue-router 렌더링을 하도록 변경된다고 하더라도 
 route 변경시에 loadLanuageAsync 함수를 호출하도록 하여 쉽게 대응할 수 있다.
 
-![splitting 후 app.js 번들 내용](images/i18n-after-split.png)
+![splitting 후 app.js 번들 내용](images/i18n-code-splitting/i18n-after-split.png)
 > 빌드 후 app.js 번들 내용(app.js 용량: 2.11mb)
 
-![splitting 후 분리된 언어셋 청크파일들](images/i18n-after-split2.png)
+![splitting 후 분리된 언어셋 청크파일들](images/i18n-code-splitting/i18n-after-split2.png)
 > 빌드 후 분리된 언어셋 청크파일들
 
 app.js 번들 파일에 en을 제외한 나머지 언어셋이 분리된것을 확인할 수 있다.
 
 ## 언어셋 json 동적 생성 및 배포
 
-# test
+app.js의 번들파일에서 언어셋 분리로 줄인 파일크기는 근소하지만,
 
-test
+추 후 추가되는 언어셋이 많아질 수록 그 이점은 올라가게 되며, 추가 시의 부담이 사라지는 작업이었다.
 
-# 1.한글
-한글
+이 후로 진행한 작업은 모든 언어셋을 json형식으로 서버에 배포시 같이 배포되도록 하기 위한 별도의 작업이다.
+
+![i18n언어셋 json 생성기](images/i18n-code-splitting/i18n-write-json.png)
+> scripts/writeI18nJsonFile.js
+
+우선 json파일이 저장될 폴더는 dist/assets/i18n이다. `createDirectory` 에서 폴더가 있는지 체크하여 없으면 폴더를 생성한다.
+
+서비스별로 i18n json 파일이 code, common, components로 세세하게 분리되어 있고 `index_${service}.js`에서 통합하여 export하고 있다.
+
+언어별 배열(LANGS, 추 후 언어셋 추가)을 돌아 `index_${service}.js`파일을 불러오는 비동기 배열로 변경하여
+
+Promise.all에 넣어주어서 병렬로 데이터를 로드해온다.
+
+로드가 된 후에 then로직에 writeJson에서 가져온 객체를 json으로 변경하여 생성한다.
