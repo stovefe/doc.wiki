@@ -12,7 +12,7 @@
 
 ******이 문제를 해결하기 위해 순서대로 적용한 내용들을 공유해본다.******
 
-### Table of Contents
+### 목차
 - [Code Splitting 적용](#code-splitting-적용)
 - [Test](#test)
 - [한글](#1.한글)
