@@ -1,5 +1,7 @@
 # I18n Code Splitting 적용하기
 
+![vue-i18n](https://kazupon.github.io/vue-i18n/vue-i18n-logo.png)
+
 몇가지 문제들로 인해서 현재 적용되있는 i18n 방식을 바꿀 필요가 있었다.
 
 ### As-is
