@@ -21,6 +21,7 @@ eslint 최신버전에서 추가된 내용과 적용하며 수정한 내용들�
 > 템플릿 내에서 사용하지 않는 컴포넌트 선언을 허용하지 않습니다.
 
 ### [vue/order-in-components](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/order-in-components.md)
+> 컴포넌트 객체 내 속성의 순서를 적용합니다.
 
 ### [vue/name-property-casing](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/name-property-casing.md)
 
