@@ -85,6 +85,12 @@ eslint 최신버전에서 추가된 내용과 적용하며 수정한 내용들�
 
 코드를 예측할 수없고 이해하기 어렵게 만듭니다.
 
+기존에 존재하던 코드는 사이드이펙트가 발생할 수 있기에 임시로 비활성화 처리 해놓았습니다.
+
+`/* eslint-disable vue/no-side-effects-in-computed-properties */` (코드 검색)
+
+추 후 문제가 없게끔 각 담당자께서 별도의 제거 작업이 필요할 것 같습니다.
+
 ### [no-trailing-spaces](https://eslint.org/docs/rules/no-trailing-spaces)
 > 줄 끝 부분에 공백 문자를 사용하지 못하도록합니다 
 
