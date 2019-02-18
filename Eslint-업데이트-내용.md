@@ -18,6 +18,7 @@ eslint 최신버전에서 추가된 내용과 적용하며 수정한 내용들�
 ## Rules
 
 ### [vue/no-unused-components](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/no-unused-components.md)
+> 템플릿 내에서 사용하지 않는 컴포넌트 선언을 허용하지 않습니다.
 
 ### [vue/order-in-components](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/order-in-components.md)
 
