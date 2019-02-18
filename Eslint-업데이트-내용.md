@@ -14,3 +14,22 @@ eslint 최신버전에서 추가된 내용과 적용하며 수정한 내용들�
 "eslint-plugin-standard": "4.0.0",
 "eslint-plugin-vue": "5.1.0",
 ```
+
+## Rules
+
+### [vue/no-unused-components](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/no-unused-components.md)
+
+### [vue/order-in-components](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/order-in-components.md)
+
+### [vue/name-property-casing](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/name-property-casing.md)
+
+### [vue/no-multi-spaces](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/no-multi-spaces.md)
+
+### [vue/attribute-hyphenation](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/attribute-hyphenation.md)
+
+### [vue/return-in-computed-property](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/return-in-computed-property.md)
+
+### [vue/no-side-effects-in-computed-properties](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/no-side-effects-in-computed-properties.md)
+
+### [no-trailing-spaces](https://eslint.org/docs/rules/no-trailing-spaces)
+
