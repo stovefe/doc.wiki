@@ -14,6 +14,7 @@
 
 ### 목차
 - [Code Splitting 적용](#code-splitting-적용)
+- [chunk파일 중복생성 문제 발생 :scream::scream::scream::scream::scream:](#chunk파일-중복생성-문제-발생-해결법)
 - [언어셋 json 동적 생성 및 배포](#언어셋-json-동적-생성-및-배포)
 
 ---
