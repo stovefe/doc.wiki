@@ -81,7 +81,8 @@ app.js 번들 파일에 en을 제외한 나머지 언어셋이 분리된것을 �
 
 관련 해결내용은 하단에 :arrow_down:
 
-## chunk파일 중복생성 문제 발생 :scream::scream::scream::scream::scream:
+## chunk파일 중복생성 문제 발생
+:scream::scream::scream::scream::scream:
 ![문제의 소지가 될만한 엄청난 수의 청크파일들](images/i18n-code-splitting/dynamic-import-error.png)
 > 문제의 소지가 될만한 엄청난 수의 청크파일들
 ```js
