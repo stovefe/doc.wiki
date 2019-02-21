@@ -74,9 +74,56 @@ route 변경시에 loadLanuageAsync 함수를 호출하도록 하여 쉽게 대�
 
 app.js 번들 파일에 en을 제외한 나머지 언어셋이 분리된것을 확인할 수 있다.
 
-## chunk파일 중복발생문제 발생 :scream:
-![splitting 후 분리된 언어셋 청크파일들](images/i18n-code-splitting/dynamic-import-error.png)
-**new** 중복으로 chunk파일이 생기는 문제 발생에 대해 수정이 필요했다.
+그런데 뭔가 이상하다. 청크파일이 중복으로 생성이 되었다.
+
+(위에 스샷은 import(`./${cookieLocale}/index_page`)로 적용한 버전)
+
+관련 해결내용은 하단에 :arrow_down:
+
+## chunk파일 중복생성 문제 발생 :scream::scream::scream::scream::scream:
+![문제의 소지가 될만한 엄청난 수의 청크파일들](images/i18n-code-splitting/dynamic-import-error.png)
+> 문제의 소지가 될만한 엄청난 수의 청크파일들
+```js
+import(`./${cookieLocale}/${serviceIndex}`)
+```
+이렇게 `serviceIndex`까지 적용을 했을때 
+
+중복으로 chunk파일이 생기는 문제 발생한다.
+
+원인은 `cookielocale`과 `serviceIndex`가 동적으로 추 후 에 들어오는 값이기 때문에 
+
+`import()`에서는 그 값을 예상할 수 없고 미리 chunk파일을 생성해놓기 위해 엄청난 탐색을 하게 되어 
+
+그 과정에서 굉장히 비효율적인 검색이 발생하면서 chunk가 무수히 많이 생성이 되는듯 했다. 
+
+거의 700건 이상의 chunk가 생겼다.
+
+해결책으로는 미리 dynamic import로 static한 언어파일을 미리 정의를 해놓아야 한다고 생각했다.
+
+dynamic import로 불러온 모듈이 런타임시에 청크되는게 아니라 빌드 및 컴파일 단계에서 미리 생성해놓기 때문이다.
+
+그리하여 수정한 내용이다.
+
+![수정한 index_page.js](images/i18n-code-splitting/i18n-after-split-code3.png)
+> 수정한 index_page.js
+
+![수정한 i18nLoader.js](images/i18n-code-splitting/i18n-after-split-code4.png)
+> 수정한 i18nLoader.js
+
+각 서비스별 i18n인덱스 페이지에서 미리 필요한 언어셋 수만큼 정적인 경로로 `import()`를 해두었다.
+
+그리고 loadLanguageAsync함수에 넘겨주고
+
+lazy loading을 하는 시점에서 dynamic import 로 가져온 모듈청크파일을 사용하는 로직으로 변경하였다.
+ 
+그리하여 언어셋 중복문제가 모두 해결된 번들 내용이다.
+
+![최종 청크된 언어셋파일](images/i18n-code-splitting/i18n-after-split3.png)
+> 최종 청크된 언어셋파일
+
+딱 필요로 하는 언어셋들이 중복되지 않고 생성이 된것을 볼 수 있다.
+
+en은 fallback language로 미리 app번들에 포함되어 있기 때문에 청크로 빠지지 않은듯 하다.
 
 ---
 
