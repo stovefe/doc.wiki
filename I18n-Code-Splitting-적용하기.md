@@ -18,21 +18,6 @@
 
 ---
 
-## collapsible markdown?
-
-<details><summary>CLICK ME</summary>
-<p>
-
-#### yes, even hidden code blocks!
-
-```python
-print("hello world!")
-```
-
-</p>
-</details>
-
-
 ## Code Splitting 적용
 
 ### As-is
@@ -88,6 +73,10 @@ route 변경시에 loadLanuageAsync 함수를 호출하도록 하여 쉽게 대�
 > 빌드 후 분리된 언어셋 청크파일들
 
 app.js 번들 파일에 en을 제외한 나머지 언어셋이 분리된것을 확인할 수 있다.
+
+## chunk파일 중복발생문제 발생 :scream:
+![splitting 후 분리된 언어셋 청크파일들](images/i18n-code-splitting/dynamic-import-error.png)
+**new** 중복으로 chunk파일이 생기는 문제 발생에 대해 수정이 필요했다.
 
 ---
 
