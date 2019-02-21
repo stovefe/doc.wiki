@@ -91,7 +91,7 @@ eslint 최신버전에서 추가된 내용과 적용하며 수정한 내용들�
 
 추 후 문제가 없게끔 각 담당자께서 별도의 제거 작업이 필요할 것 같습니다.
 
-### [no-trailing-spaces](https://eslint.org/docs/rules/no-trailing-spaces)
-> 줄 끝 부분에 공백 문자를 사용하지 못하도록합니다 
+### [vue/require-prop-types](https://github.com/vuejs/eslint-plugin-vue/blob/master/docs/rules/require-prop-types.md)
+> props에 타입 정의가 필요합니다.
 
-이 룰은 줄 끝의 공백 (공백, 탭 및 기타 유니 코드 공백 문자)을 허용하지 않습니다.
+이 룰은 props문에 타입 정의가 포함되도록합니다
