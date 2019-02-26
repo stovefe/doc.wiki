@@ -1,3 +1,3 @@
 > Hello StoveFE World! / This is footer... blabla...
 
-[stovefe](/)
+[stovefe](/stovefe/doc/wiki)
