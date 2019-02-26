@@ -1,3 +1,1 @@
-> Hello StoveFE World! / This is footer... blabla...
-
-[stovefe](/stovefe/doc/wiki)
+[Go to stoveFe Home](/stovefe/doc/wiki)
