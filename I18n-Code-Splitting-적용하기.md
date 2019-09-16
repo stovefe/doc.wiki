@@ -109,7 +109,7 @@ dynamic import로 불러온 모듈이 런타임시에 청크되는게 아니라 
 
 ![수정한 index_page.js](images/i18n-code-splitting/i18n-after-split-code3.png)
 > 수정한 index_page.js<br/>
-() => import( 로 변경 해야 한다.
+`() => import(` 로 변경 해야 한다.
 
 ![수정한 i18nLoader.js](images/i18n-code-splitting/i18n-after-split-code4.png)
 > 수정한 i18nLoader.js
